@@ -1,0 +1,5 @@
+ID,Type,Value,Context,Validation note,Confidence
+IOC-001,IPv4,198.51.100.27,Outbound connection in synthetic event,TEST-NET-2 reserved documentation range; not a real IOC,Low / contextual
+IOC-002,IPv4,10.20.5.10,Internal SMB destination (FS-01),Private lab address; asset context only,Medium / internal
+IOC-003,File extension,.locked,Synthetic file-impact marker,Training marker only; not a reliable detection by itself,Low / contextual
+IOC-004,Process chain,WINWORD.EXE > powershell.exe > rundll32.exe,Suspicious process ancestry,Synthetic process lineage; validate against parent/child telemetry,High / behavioral

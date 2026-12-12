@@ -1,0 +1,10 @@
+# Illustrative SPL. Adapt index, sourcetype and field names to your telemetry.
+index=endpoint (EventCode=1 OR event_id=1)
+(Image="*\\powershell.exe" OR process="powershell.exe")
+(ParentImage="*\\WINWORD.EXE" OR parent="WINWORD.EXE" OR CommandLine="*-EncodedCommand*")
+| eval process_name=coalesce(Image,process), parent_name=coalesce(ParentImage,parent)
+| stats earliest(_time) as first_seen latest(_time) as last_seen
+        values(CommandLine) as command_lines values(parent_name) as parent_process
+        by host user process_name
+| convert ctime(first_seen) ctime(last_seen)
+| sort - first_seen

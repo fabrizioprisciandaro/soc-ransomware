@@ -1,0 +1,29 @@
+title: Office Application Spawning Encoded PowerShell
+id: 5d93a7f2-4c1a-4b2d-9f71-7c2d6c44a101
+status: experimental
+description: Detects Office applications spawning PowerShell with hidden or encoded execution indicators.
+author: Independent SOC Portfolio
+date: 2026/12/12
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  parent_office:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+  child_powershell:
+    Image|endswith: '\powershell.exe'
+  suspicious_flags:
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-WindowStyle Hidden'
+      - '-w hidden'
+  condition: parent_office and child_powershell and suspicious_flags
+falsepositives:
+  - Approved document automation or enterprise administration scripts
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

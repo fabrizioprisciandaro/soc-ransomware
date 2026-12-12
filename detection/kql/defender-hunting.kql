@@ -1,0 +1,19 @@
+// Illustrative Microsoft Defender XDR Advanced Hunting query.
+// Validate table/field availability and tune thresholds in your tenant.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "powershell.exe"
+| where InitiatingProcessFileName in~ ("WINWORD.EXE", "EXCEL.EXE", "POWERPNT.EXE")
+| where ProcessCommandLine has_any ("-EncodedCommand", "-WindowStyle Hidden", "-w hidden")
+| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName,
+          FileName, ProcessCommandLine, SHA256, ReportId
+| order by Timestamp desc
+
+// Separate file-impact hunting concept; tune extension and volume threshold:
+DeviceFileEvents
+| where Timestamp > ago(24h)
+| where ActionType in ("FileCreated", "FileRenamed", "FileModified")
+| summarize EventCount=count(), DistinctFiles=dcount(FileName)
+    by DeviceName, InitiatingProcessAccountName, bin(Timestamp, 5m)
+| where EventCount > 50
+| order by EventCount desc

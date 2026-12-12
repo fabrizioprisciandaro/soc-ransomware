@@ -1,0 +1,25 @@
+title: Ransomware-Like Burst of File Extension Changes
+id: 7a2c91e4-8e16-4f4d-8a50-2b9c9b8e4a02
+status: experimental
+description: Conceptual rule for high-volume file rename/write activity over a short interval. Requires backend aggregation.
+author: Independent SOC Portfolio
+date: 2026/12/12
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith: '.locked'
+  condition: selection
+falsepositives:
+  - Authorized application workflows that use the same extension
+level: high
+fields:
+  - User
+  - Image
+  - TargetFilename
+  - Computer
+  - UtcTime
+tags:
+  - attack.impact
+  - attack.t1486
