@@ -2,7 +2,7 @@
 
 **Independent, original SOC case study** · **Hybrid approach: synthetic telemetry + hands-on analyst workflow**
 
-A fictional incident-response investigation designed and authored as an independent learning project. It is not based on EPICODE labs, client data, or a real security incident.
+A fictional incident-response investigation designed and authored as an independent learning project. It is not based on client data, or a real security incident.
 
 ## Executive scenario
 A finance workstation opens a macro-enabled document. Shortly afterward, telemetry shows an unusual Office-to-PowerShell process chain, outbound network activity, synthetic file-impact events, attempted interference with recovery mechanisms, and SMB activity toward a finance file server. The SOC must triage the alert, establish scope, preserve evidence, recommend containment, and document recovery priorities.
